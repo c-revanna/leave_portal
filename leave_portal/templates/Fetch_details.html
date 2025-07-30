@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+  <style>
+    body {
+        background-image: url('https://i.pinimg.com/736x/53/50/92/5350923d62e1babea9ffbf66681c8fd5.jpg');
+        background-size: cover; /* Adjusts the size of the background image */
+        background-repeat: no-repeat; /* Prevents the image from repeating */
+        background-position: center; /* Centers the image */
+        background-attachment: fixed; 
+    }
+    #box {
+        color: white;
+        width: 900px;
+        height: 120px;
+        padding: 350px;
+        background: inherit;
+        background-clip: content-box;
+    }
+    a:visited {
+    color: pink;
+    background-color: transparent;
+    text-decoration: none;
+      }
+</style>
+</head>
+<body>
+  </style>
+<body>
+  <div id="box">
+    <h2 style="font-size: 25px;">
+      <form action="fetch_details/fetching_details" method="post">
+        {% csrf_token %}
+        <label for="manager_name" >Choose manager name  from the list:</label>
+        <input list="manager" name="manager_name" id="manager_name">
+        <datalist id="manager">
+            {% for manager in managers_obj %}
+            <option value="{{manager.name}}">
+                {% endfor %}
+        </datalist><br><br>
+        <label for="team_name" >Choose the team from the list:</label>
+        <input list="team" name="team_name" id="team_name">
+        <datalist id="team">
+            {% for team in teams_obj %}
+            <option value="{{team.name}}">
+                {% endfor %}
+        </datalist><br><br>
+      <input  style="font-size: 20px;" type="submit">
+      </form><br>
+      <a href="/leave_portal/admin_page"> Admins home page</a>
+    </h2>
+</div>
+</body>
+</html>

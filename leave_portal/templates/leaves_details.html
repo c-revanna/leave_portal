@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <style>
+        table, th, td {
+            font-size: 20px;
+            margin-left: auto;
+            margin-right: auto;
+            border: 3px solid rgb(0, 0, 0);
+            border-collapse: collapse;
+            padding: 5px;
+        }
+        td {
+            border: 3px solid rgb(0, 0, 0);
+            border-collapse: collapse;
+            padding: 5px;
+        }
+        .center {
+            margin: auto;
+            width: 40%;
+            border: 3px solid #73AD21;
+            padding: 5px;
+            }
+         body {
+            background-image: url('https://tse2.mm.bing.net/th/id/OIP.rbMG4GanBob7Qt9dhGNqJgHaHa?w=2000&h=2000&rs=1&pid=ImgDetMain&o=7&rm=3');
+            background-size: cover; /* Adjusts the size of the background image */
+            background-repeat: no-repeat; /* Prevents the image from repeating */
+            background-position: center; /* Centers the image */
+            background-attachment: fixed; 
+        }
+        </style>
+<br><br><br><br><br><br><br>
+<div class="center">
+<ul>
+    <table>
+        <tr>
+            <th>From date</th>
+            <th>To date</th>
+            <th>Days</th>
+            <th>Reason</th>
+        </tr>
+        {% for x in mymember.details %}
+        <tr>
+            <td>{{x.from_date}}</td>
+            <td>{{x.to_date}}</td>
+            <td>{{x.num_of_days}}</td>
+            <td>{{x.reason}}</td>
+        </tr>
+        {% endfor %}
+    </table><br><br>
+    <h2 style="text-align: center;"> Total leaves taken {{mymember.num_of_leaves_taken}}</h2>
+
+</ul>
+<h2 style="text-align: center;"><a href="/leave_portal/home_page/{{mymember.name}}"> Home page</a></h2> 
+</div>
+</body>
+</html>
+
+    <!-- <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Background Video</title>
+      <style>
+        table, th, td {
+            font-size: 20px;
+            margin-left: auto;
+            margin-right: auto;
+            border: 3px solid rgb(0, 0, 0);
+            border-collapse: collapse;
+            padding: 5px;
+        }
+        td {
+            border: 3px solid rgb(0, 0, 0);
+            border-collapse: collapse;
+            padding: 5px;
+        }
+        body, html {
+          margin: 0;
+          padding: 0;
+          height: 100%;
+          overflow: hidden;
+        }
+    
+        video {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          z-index: -1; /* Send video to the background */
+        }
+    
+        .content {
+            margin: auto;
+            width: 40%;
+            border: 3px solid #73AD21;
+            padding: 5px;
+            position: relative;
+            z-index: 1; /* Ensure content appears above the video */
+            color: white;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+      </style>
+    </head>
+    <body>
+      <video autoplay muted loop>
+        <source src="https://videos.pexels.com/video-files/3051489/3051489-uhd_2560_1440_25fps.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    
+      <div class="content">
+        <ul>
+            <table>
+                <tr>
+                    <th>From date</th>
+                    <th>To date</th>
+                    <th>Days</th>
+                    <th>Reason</th>
+                </tr>
+                {% for x in mymember.details %}
+                <tr>
+                    <td>{{x.from_date}}</td>
+                    <td>{{x.to_date}}</td>
+                    <td>{{x.num_of_days}}</td>
+                    <td>{{x.reason}}</td>
+                </tr>
+                {% endfor %}
+            </table><br><br>
+            <h2 style="text-align: center;"> Total leaves taken {{mymember.num_of_leaves_taken}}</h2>
+        
+        </ul>
+        <h2 style="text-align: center;"><a href="/leave_portal/home_page/{{mymember.name}}"> Home page</a></h2> 
+        </div>
+    </body>
+    </html> -->
+<!-- 
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            h2, h1 {text-align: center;
+                    }
+            #box {
+                    border: 3px solid black;
+                    padding: 10px;
+                    background: rgba(104, 167, 27, 0.69);
+                    background-clip: content-box;
+                    }
+            /* Style the video: 100% width and height to cover the entire window */
+#myVideo {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  min-width: 100%;
+  min-height: 100%;
+}
+
+/* Add some content at the bottom of the video/page */
+.content {
+  position: fixed;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  color: #f1f1f1;
+  width: 100%;
+  padding: 20px;
+}
+
+/* Style the button used to pause/play the video */
+#myBtn {
+  width: 200px;
+  font-size: 18px;
+  padding: 10px;
+  border: none;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+}
+
+#myBtn:hover {
+  background: #ddd;
+  color: black;
+}
+        </style>
+    </head>
+<body>
+<video autoplay muted loop id="myVideo">
+    <source src="https://assets.mixkit.co/videos/4633/4633-720.mp4" type="video/mp4">
+  </video>
+  
+  <div class="content">
+    <ul>
+        <table>
+            <tr>
+                <th>From date</th>
+                <th>To date</th>
+                <th>Days</th>
+                <th>Reason</th>
+            </tr>
+            {% for x in mymember.details %}
+            <tr>
+                <td>{{x.from_date}}</td>
+                <td>{{x.to_date}}</td>
+                <td>{{x.num_of_days}}</td>
+                <td>{{x.reason}}</td>
+            </tr>
+            {% endfor %}
+        </table><br><br>
+        <h2 style="text-align: center;"> Total leaves taken {{mymember.num_of_leaves_taken}}</h2>
+    
+    </ul>
+    <h2 style="text-align: center;"><a href="/leave_portal/home_page/{{mymember.name}}"> Home page</a></h2> 
+    </div>
+</body>
+</html> -->

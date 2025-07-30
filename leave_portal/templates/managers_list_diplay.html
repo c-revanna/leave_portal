@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <style>
+        table, th, tr, td {
+            font-size: 20px;
+        }
+        body {
+            background-image: url('https://img.freepik.com/premium-photo/intresting-offer-happy-black-lady-peeping-out-side-white-advertisement-board-your-text_116547-60314.jpg');
+            background-size: cover; /* Adjusts the size of the background image */
+            background-repeat: no-repeat; /* Prevents the image from repeating */
+            background-position: center; /* Centers the image */
+            background-attachment: fixed; 
+        }
+</style>
+<h2 style="font-size: 28px;">{{msg}}</h2><br>
+<ul>
+    <table>
+        {% for x in managers_obj %}
+        <tr>
+            <td>{{x.name}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</ul>
+<h2><a href="/leave_portal/admin_page"> Admins home page</a></h2>
+</body>
+</html>

@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html>
+  <style>
+     table, th {font-size: 25px;
+        border: 1px solid rgb(0, 0, 0);
+        border-collapse: collapse;
+        padding: 5px;
+    }
+    td {font-size: 20px;
+        border: 1px solid rgb(0, 0, 0);
+        border-collapse: collapse;
+        padding: 5px;
+    }
+    body {
+        background-image: url('https://img.freepik.com/premium-photo/minimalist-white-background_935395-49068.jpg');
+        background-size: cover; /* Adjusts the size of the background image */
+        background-repeat: no-repeat; /* Prevents the image from repeating */
+        background-position: center; /* Centers the image */
+        background-attachment: fixed; 
+    }
+    #box {
+        width: 900px;
+        height: 120px;
+        padding: 290px;
+        background: inherit;
+        background-clip: content-box;
+    }
+</style>
+</head>
+<body>
+  <div id="box">
+    <ul>
+        <form action="request_cancel/cancel_request/{{mymember.name}}" method="post">
+            {% csrf_token %}
+        <table>
+            <tr>
+                <th>From date</th>
+                <th>To date</th>
+                <th>Days</th>
+                <th>Reason</th>
+                <th>checkbox</th>
+            </tr>
+            {% for x in mymember.details %}
+            <tr>
+                <td>{{x.from_date}}</td>
+                <td>{{x.to_date}}</td>
+                <td>{{x.num_of_days}}</td>
+                <td>{{x.reason}}</td>
+                <td><input  type="checkbox" name="details" value="{{x.from_date}} / {{x.to_date}} / {{x.num_of_days}}"></td>
+            </tr>
+            {% endfor %}
+        </table><br><br>
+        <input style="font-size: 22px;" type="submit" value="Submit">
+        </form><br>
+        <a style="font-size: 25px;" href="/leave_portal/admin_page"> Admins home page</a>
+    
+    </ul>
+</div>
+</body>
+</html>
+
+
+<!-- <!DOCTYPE html>
+<html>
+<body>
+    <style>
+        table, th, td {
+            border: 1px solid rgb(0, 0, 0);
+            border-collapse: collapse;
+            padding: 5px;
+        }
+        td {
+            border: 1px solid rgb(0, 0, 0);
+            border-collapse: collapse;
+            padding: 5px;
+        }
+        </style>
+<ul>
+    <form action="request_cancel/cancel_request/{{mymember.name}}" method="post">
+        {% csrf_token %}
+    <table>
+        <tr>
+            <th>From date</th>
+            <th>To date</th>
+            <th>Days</th>
+            <th>Reason</th>
+            <th>checkbox</th>
+        </tr>
+        {% for x in mymember.details %}
+        <tr>
+            <td>{{x.from_date}}</td>
+            <td>{{x.to_date}}</td>
+            <td>{{x.num_of_days}}</td>
+            <td>{{x.reason}}</td>
+            <td><input  type="checkbox" name="details" value="{{x.from_date}} / {{x.to_date}} / {{x.num_of_days}}"></td>
+        </tr>
+        {% endfor %}
+    </table>
+    <input type="submit" value="Submit">
+    </form>
+
+</ul>
+<h2><a href="/leave_portal/home_page/{{mymember.name}}"> Home page</a></h2> 
+</body>
+</html> -->
