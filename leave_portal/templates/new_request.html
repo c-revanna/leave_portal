@@ -30,6 +30,34 @@
 {% csrf_token %}
 &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;From date: <input type="date" id=fdate name="fdate" style="height:25px; width:100px" >
 &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;To date: <input type="date" id=tdate name="tdate" style="height:25px; width:100px"><br>
+&nbsp; &nbsp; &nbsp;&nbsp;&nbsp;
+<!-- <label for="record_name" >Fetch details for:</label>
+        <input list="record" name="record_name" id="record_name">
+        <datalist id="record">
+            <option value="Leaves"></option>
+            <option value="WFH"></option>
+        </datalist><br><br> -->
+<!-- <label for="request_type">Request Type</label>
+    <input list="request_type" name="request_type" id="request_type">
+    <datalist id="request_type"></datalist>
+            <option value="Leaves"></option>
+            <option value="WFH"></option>
+            <option value="Comp off"></option>
+            <option value="Temperary ID"></option>
+    </datalist><br><br> -->
+<label for="request_type">Request Type</label>
+<select name="request_type" id="request_type">
+    <option value="Leaves">Leaves</option>
+    <option value="WFH">WFH</option>
+    <option value="Comp off">Comp off</option>
+    <option value="Temperary ID">Temperary ID</option>
+</select><br>
+&nbsp; &nbsp; &nbsp;&nbsp;&nbsp;
+<label for="full_day/half_day">Full_day/Half_day</label>
+<select name="full_day/half_day" id="full_day/half_day">
+    <option value="full_day">Full_day</option>
+    <option value="half_day">Half_day</option>
+</select><br><br>
 &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;Reason: <input name="reason" style="height:20px; width:130px"><br><br>
 &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;<input style="background-color:rgb(174,241,174); height:30px; width:80px; font-size:15px" type="submit", value="Submit">
 &nbsp; &nbsp; <input style="background-color:rgb(247,181,181); height:30px; width:80px; font-size:15px" type="reset" value="Reset">
@@ -93,10 +121,13 @@
             number_of_days = number_of_days + 1
         }
         }
+    if (number_of_days == 0) {
+        return document.getElementById("result").innerHTML = "Please select your dates properly"
+    }
     return document.getElementById("result").innerHTML =    
     number_of_days + " days Leave is requested."; 
                 }  
 </script> 
-<h1>&nbsp; &nbsp; &nbsp;&nbsp;&nbsp;<a href="/leave_portal/leaves_details/{{mymember.name}}"> Leaves page</a></h1>
+<h1>&nbsp; &nbsp; &nbsp;&nbsp;&nbsp;<a href="/leave_portal/requests_history/{{mymember.name}}"> Leaves page</a></h1>
 </body>
 </html>

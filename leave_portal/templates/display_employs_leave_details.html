@@ -17,28 +17,33 @@
         background-size: cover; /* Adjusts the size of the background image */
         background-repeat: no-repeat; /* Prevents the image from repeating */
         background-position: center; /* Centers the image */
-        background-attachment: fixed; 
+        background-attachment: fixed;
         }
         </style>
-<form action="{{m_t_names}}" method="post">
+<form action="{{m_t_r_names}}" method="post">
     {% csrf_token %}
-    <h2>Filter by date: <input type="date" id=date name="date">
+    <h2>Filter by date: <input type="date" id=fdate name="fdate"> <input type="date" id=tdate name="tdate">
     <input style=background-color:rgb(24,233,24) type="submit", value="Submit"></h2>
 </form>
 <h2><a href="/leave_portal/admin_page"> Admins home page</a></h2>
+<h2>{{record_name}}</h2>
 <ul>
     <h2>{{msg}}</h2><br>
     <table>
         <tr>
             <th>Employee Name </th>
             <th>Manager Name</th>
-            <th>Total Leaves Availed</th>
+            <th>Team</th>
+            <th>{{cn}}</th>
+            <th>Details</th>
         </tr>
         {% for mymember in emps_obj %}
         <tr>
-            <td>{{mymember.name}}</td>
+            <td>{{mymember.real_name}}</td>
             <td>{{mymember.manager}}</td>
+            <td>{{mymember.team}}</td>
             <td>{{mymember.total_availed_leaves}}</td>
+            <td>{{mymember.info}}</td>
         </tr>
         {% endfor %}
     </table>
@@ -64,7 +69,6 @@
     </table>
     <p style="text-indent: 150px;">Total leaves taken {{mymember.num_of_leaves_taken}}</p>
     {% endfor %} -->
-
 </ul>
 </body>
 </html>

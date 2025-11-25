@@ -30,6 +30,15 @@
     <h2 style="font-size: 25px;">
       <form action="fetch_details/fetching_details" method="post">
         {% csrf_token %}
+        <label for="record_name" >Fetch details for:</label>
+        <input list="record" name="record_name" id="record_name">
+        <datalist id="record">
+            <option value="Leaves"></option>
+            <option value="WFH"></option>
+            <option value="Comp_off"></option>
+            <option value="Temporary_ID"></option>
+            <option value="Consolidated_details"></option>
+        </datalist><br><br>
         <label for="manager_name" >Choose manager name  from the list:</label>
         <input list="manager" name="manager_name" id="manager_name">
         <datalist id="manager">

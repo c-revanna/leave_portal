@@ -1,5 +1,153 @@
 <!DOCTYPE html>
 <html>
+<head>
+<style>
+* {
+  box-sizing: border-box;
+}
+table, th, td {
+            font-size: 20px;
+            margin-left: auto;
+            margin-right: auto;
+            border: 3px solid rgb(0, 0, 0);
+            border-collapse: collapse;
+            padding: 5px;
+        }
+
+.row {
+  margin-left:-5px;
+  margin-right:-5px;
+}
+  
+.column {
+  float: left;
+  width: 50%;
+  padding: 5px;
+}
+
+/* Clearfix (clear floats) */
+.row::after {
+  content: "";
+  clear: both;
+  display: table;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 90%;
+  border: 1px solid #ddd;
+}
+
+th, td {
+  text-align: left;
+  padding: 16px;
+}
+
+/* tr:nth-child(even) {
+  background-color: #f2f2f2;
+} */
+body {
+        background-image: url('https://wallpaperaccess.com/full/5543478.jpg');
+        background-size: cover; /* Adjusts the size of the background image */
+        background-repeat: no-repeat; /* Prevents the image from repeating */
+        background-position: center; /* Centers the image */
+        background-attachment: fixed;
+    }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="column">
+    <h2>Leaves details</h2>
+    <table>
+      <tr>
+        <th>From date</th>
+        <th>To date</th>
+        <th>Days</th>
+        <th>Reason</th>
+      </tr>
+      {% for x in mymember.details %}
+      <tr>
+        <td>{{x.from_date}}</td>
+        <td>{{x.to_date}}</td>
+        <td>{{x.num_of_days}}</td>
+        <td>{{x.reason}}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  <div class="column">
+    <h2>WFH details</h2>
+    <table>
+        <tr>
+            <th>From date</th>
+            <th>To date</th>
+            <th>Days</th>
+            <th>Reason</th>
+          </tr>
+          {% for x in mymember.wfh_info %}
+          <tr>
+            <td>{{x.from_date}}</td>
+            <td>{{x.to_date}}</td>
+            <td>{{x.num_of_days}}</td>
+            <td>{{x.reason}}</td>
+          </tr>
+          {% endfor %}
+    </table>
+  </div>
+</div>
+<div class="row">
+    <div class="column">
+      <h2>Comp off details</h2>
+      <table>
+        <tr>
+          <th>From date</th>
+          <th>To date</th>
+          <th>Days</th>
+          <th>Reason</th>
+        </tr>
+        {% for x in mymember.comp_off_info %}
+        <tr>
+          <td>{{x.from_date}}</td>
+          <td>{{x.to_date}}</td>
+          <td>{{x.num_of_days}}</td>
+          <td>{{x.reason}}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+    <div class="column">
+      <h2>Temperary ID details</h2>
+      <table>
+          <tr>
+              <th>From date</th>
+              <th>To date</th>
+              <th>Days</th>
+              <th>Reason</th>
+            </tr>
+            {% for x in mymember.temp_id_info %}
+            <tr>
+              <td>{{x.from_date}}</td>
+              <td>{{x.to_date}}</td>
+              <td>{{x.num_of_days}}</td>
+              <td>{{x.reason}}</td>
+            </tr>
+            {% endfor %}
+      </table>
+    </div>
+  </div>
+
+</body>
+</html>
+
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html>
 <body>
     <style>
         table, th, td {
@@ -54,7 +202,7 @@
 <h2 style="text-align: center;"><a href="/leave_portal/home_page/{{mymember.name}}"> Home page</a></h2> 
 </div>
 </body>
-</html>
+</html> -->
 
     <!-- <!DOCTYPE html>
     <html lang="en">

@@ -17,9 +17,6 @@ class Migration(migrations.Migration):
                 ('name', models.CharField(max_length=255)),
             ],
         ),
-        migrations.DeleteModel(
-            name='New_db',
-        ),
         migrations.AddField(
             model_name='leaves_db',
             name='manager',
