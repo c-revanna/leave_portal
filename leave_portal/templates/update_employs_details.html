@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            h2, h1 {text-align: center;
+            }
+#myVideo {
+  position: fixed;
+  right: 50;
+  top: 0%;
+  min-width: 100%;
+  min-height: 100%;
+}
+
+/* Add some content at the bottom of the video/page */
+.content {
+  position: fixed;
+  top: 0;
+  background: rgba(0, 0, 0, 0.5);
+  color: #f1f1f1;
+  width: 100%;
+  padding: 20px;
+}
+        </style>
+    </head>
+<body>
+    <!-- The video -->
+<video autoplay muted loop id="myVideo">
+    <source src="https://cdnl.iconscout.com/lottie/premium/thumb/manager-check-employee-data-13006041-10730983.mp4
+    " type="video/mp4">
+  </video>
+  
+  <!-- Optional: some overlay text to describe the video -->
+  <div class="content">
+    <form action="update_employs_details/update_empdetails" method="post">
+      <p style="font-size: 20px;">
+        {% csrf_token %}
+        Username: <input name="name"> Name to be displayed: <input name="rname"><br><br>
+        Num of leaves taken: <input name="taken"><br><br>
+        Total leaves: <input name="total"><br><br>
+
+        <label for="team_name" >Team:</label>
+        <input list="team" name="team_name" id="team_name">
+        <datalist id="team">
+            {% for team in teams_obj %}
+            <option value="{{team.name}}">
+                {% endfor %}
+        </datalist><br><br>
+
+        <label for="manager_name" >Manager:</label>
+        <input list="manager" name="manager_name" id="manager_name">
+        <datalist id="manager">
+            {% for manager in managers_obj %}
+            <option value="{{manager.name}}">
+                {% endfor %}
+        </datalist><br><br>
+        <input style="font-size: 20px;" type="submit", value="Submit">
+      </p>
+    </form>
+    <a style="font-size: 20px;" href="/leave_portal/admin_page"> Admins home page</a>
+    </div>
+</body>
+</html>

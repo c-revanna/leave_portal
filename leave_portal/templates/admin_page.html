@@ -1,0 +1,88 @@
+<!-- <!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            h2, h1 {text-align: center;
+                    }
+            #box {
+                    border: 3px solid black;
+                    padding: 10px;
+                    background: rgba(104, 167, 27, 0.69);
+                    background-clip: content-box;
+                    }
+        </style>
+    </head>
+<body>
+<div id="box">
+<h2> Welcome to the admin page</h2><br>
+<h2><a href="update_calender">Update Calender</a></h2>
+<h2><a href="update_employs_details">Update employs details</a></h2>
+<h2><a href="request_cancel">Cancel leave request</h2>
+<h2><a href="fetch_details">Fetch Details</h2>
+<h2><a href="managers_list">Add new manager</a></h2>
+</div>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+#box {
+    border: 0px solid black;
+    padding: 50px;
+    background: rgb(215, 238, 204);
+    background-clip: content-box;
+    }
+* {
+  box-sizing: border-box;
+}
+
+.column {
+  float: right;
+  width: 30.33%;
+  padding: 0px;
+}
+
+/* Clearfix (clear floats) */
+.row::after {
+  content: "";
+  clear: both;
+  display: table;
+}
+</style>
+</head>
+<body>
+<div style="background: rgba(183, 226, 134, 0.69);">
+<br>
+<h1 style="text-align: center;"><u>Welcome to the admin page</u></h1><br><br>
+<div id="box">
+<div class="row">
+  <div class="column">
+    <img src="https://media.istockphoto.com/id/181866332/photo/red-wall-calendar.jpg?s=612x612&w=0&k=20&c=FpWwH-rY03pLmNsibkcJ_zbnqCIx1sbI5pRsQ9q5yLg=" alt="calender" style="width:50%">
+    <h2><a href="update_calender">Update Calender</a></h2>
+  </div>   
+  <div class="column">
+    <img src="https://media.istockphoto.com/id/1165660282/vector/contact-book.jpg?s=612x612&w=0&k=20&c=vtzVSsr3mbq-0rOvEKBz69c_JZCCw4U04XVFnFwqecY=" alt="employs details" style="width:50%">
+    <h2><a href="update_employs_details">Update employee details</a></h2>
+  </div>
+  <div class="column">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjfHDjVBkarKpfdLFNIkTgKOulJOfONys7f134UGz7BPUC-fDLiWYn5f3q9otmIShIyDc&usqp=CAU" alt="fetch details" style="width:50%">
+    <h2><a href="fetch_details">Fetch Details</h2>
+  </div>
+</div><br><br>
+  <div class="row">
+    <div class="column">
+    <img src="https://www.shutterstock.com/image-vector/one-hand-holding-document-another-600nw-1621843870.jpg" alt="cancel request" style="width:50%">
+    <h2><a href="request_cancel">Cancel leave request</h2>
+    </div>
+    <div class="column">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSB-f_Mke_ru43cro-lLqZHI4Mlor79ZenkzQ&s" alt="add manager" style="width:50%">
+        <h2><a href="managers_list">Add new manager</a></h2>
+    </div>
+  
+</div>
+</div>
+</div>
+</body>
+</html>

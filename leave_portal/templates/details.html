@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+table, th, td {
+    text-align: center;
+    border: 1px solid rgb(0, 0, 0);
+    border-collapse: collapse;
+    padding: 5px;
+}
+td {
+    border: 1px solid rgb(0, 0, 0);
+    border-collapse: collapse;
+    padding: 5px;
+}
+.tab {
+	  overflow: hidden;
+	  border: 1px solid #ccc;
+	  background-color: #f1f1f1;
+}
+	
+	/* Style the buttons inside the tab */
+.tab button {
+    background-color: inherit;
+    float: left;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 14px 16px;
+    transition: 0.3s;
+    font-size: 17px;
+}
+
+/* Change background color of buttons on hover */
+.tab button:hover {
+    background-color: #ddd;
+}
+
+/* Create an active/current tablink class */
+.tab button.active {
+    background-color: #ccc;
+}
+
+/* Style the tab content */
+.tabcontent {
+    background-color: #d3d0e0;
+    display: none;
+    padding: 6px 12px;
+    border: 1px solid #ccc;
+    border-top: none;
+	}
+/*vedio*/
+/* Style the video: 100% width and height to cover the entire window */
+#myVideo {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  min-width: 100%;
+  min-height: 100%;
+}
+
+/* Add some content at the bottom of the video/page */
+.content {
+  position: fixed;
+  bottom: 100;
+  background: rgba(0, 0, 0, 0.5);
+  color: #f1f1f1;
+  width: 100%;
+  padding: 20px;
+}
+
+/* Style the button used to pause/play the video */
+#myBtn {
+  width: 200px;
+  font-size: 18px;
+  padding: 10px;
+  border: none;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+}
+
+#myBtn:hover {
+  background: #ddd;
+  color: black;
+}
+        </style>
+    </head>
+<body>
+    <!-- The video -->
+<video autoplay muted loop id="myVideo">
+    <source src="https://videos.pexels.com/video-files/2697038/2697038-uhd_2560_1440_30fps.mp4" type="video/mp4">
+  </video>
+  
+  <!-- Optional: some overlay text to describe the video -->
+<div class="content">
+
+<p>Click on the buttons inside the tabbed menu:</p>
+
+<div class="tab">
+    <button class="tablinks" onclick="func(event, 'New request')">New request</button>
+    <button class="tablinks" onclick="func(event, 'Requests history')">Requests history</button>
+    <!-- <button class="tablinks" onclick="func(event, 'WFH request')">WFH request</button> -->
+</div>
+
+<div id="New request" class="tabcontent">
+    <p><a href="/leave_portal/new_request/{{mymember.name}}">New Request</a></p>
+</div>
+
+<div id="Requests history" class="tabcontent">
+    <p><a href="/leave_portal/requests_history/{{mymember.name}}">Requests history</a></p>
+</div>
+
+<!-- <div id="WFH request" class="tabcontent">
+    <p><a href="/leave_portal/apply_wfh/{{mymember.name}}">WFH request</a></p> 
+</div> -->
+<script>
+function func(evt, cityName) {
+    var i, tabcontent, tablinks;
+    tabcontent = document.getElementsByClassName("tabcontent");
+    for (i = 0; i < tabcontent.length; i++) {
+    tabcontent[i].style.display = "none";
+    }
+    tablinks = document.getElementsByClassName("tablinks");
+    for (i = 0; i < tablinks.length; i++) {
+    tablinks[i].className = tablinks[i].className.replace(" active", "");
+    }
+    document.getElementById(cityName).style.display = "block";
+    evt.currentTarget.className += " active";
+}
+</script><br><br>
+<table>
+    <tr>
+        <th>Leaves Taken</th>
+        <th>Leaves Remaining</th>
+        <th>Total Leaves</th>
+    </tr>
+    <tr style="font-size: 300%;">
+        <td>{{mymember.num_of_leaves_taken}}</td>
+        <td>{{mymember.num_of_leaves_remaining}}</td>
+        <td>{{mymember.total_leaves}}</td>
+    </tr></td>
+</table>
+</div>
+
+</body>
+</html>
